@@ -11,6 +11,11 @@
             box-sizing: border-box;
         }
 
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
@@ -20,6 +25,7 @@
         }
 
         .container {
+            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
             padding: 20px;
@@ -32,16 +38,21 @@
             text-align: center;
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
             margin-bottom: 40px;
+            width: 100%;
         }
 
         header h1 {
             font-size: 2.5rem;
             margin-bottom: 10px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         header p {
             font-size: 1.2rem;
             opacity: 0.95;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .section {
@@ -51,6 +62,8 @@
             border-radius: 10px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
             border: 3px solid #2C3E50;
+            width: 100%;
+            max-width: 100%;
         }
 
         .section h2 {
@@ -59,6 +72,8 @@
             margin-bottom: 20px;
             padding-bottom: 10px;
             border-bottom: 3px solid #ff6b35;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .section h3 {
@@ -66,6 +81,8 @@
             font-size: 1.5rem;
             margin-top: 25px;
             margin-bottom: 15px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .section h4 {
@@ -73,11 +90,15 @@
             font-size: 1.2rem;
             margin-top: 20px;
             margin-bottom: 10px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .section p, .section li {
             margin-bottom: 10px;
             text-align: justify;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .section ul, .section ol {
@@ -91,6 +112,8 @@
             border-left: 4px solid #f7931e;
             margin: 20px 0;
             border-radius: 5px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .code-block {
@@ -102,6 +125,10 @@
             margin: 15px 0;
             font-family: 'Courier New', monospace;
             font-size: 0.9rem;
+            width: 100%;
+            max-width: 100%;
+            white-space: pre;
+            -webkit-overflow-scrolling: touch;
         }
 
         .feature-grid {
@@ -109,6 +136,7 @@
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
             margin: 20px 0;
+            width: 100%;
         }
 
         .feature-card {
@@ -116,6 +144,8 @@
             padding: 20px;
             border-radius: 8px;
             border-left: 4px solid #e63946;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .feature-card h4 {
@@ -168,6 +198,8 @@
             padding: 15px;
             border-radius: 8px;
             margin: 20px 0;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .info-box strong {
@@ -183,6 +215,8 @@
             color: white;
             margin-top: 40px;
             border-radius: 10px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
         }
 
         .toc {
@@ -191,6 +225,8 @@
             border-radius: 8px;
             border: 2px solid #2C3E50;
             margin-bottom: 30px;
+            width: 100%;
+            max-width: 100%;
         }
 
         .toc h3 {
@@ -216,6 +252,102 @@
         .toc a:hover {
             color: #e63946;
             text-decoration: underline;
+        }
+
+        /* Estilos de Responsividade e Auxiliares */
+        a {
+            word-break: break-word;
+        }
+
+        code {
+            font-family: 'Courier New', monospace;
+            background: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            word-break: break-all;
+        }
+
+        .table-container {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 2px solid #2C3E50;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table-container table {
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 12px;
+                width: 100%;
+                max-width: 100%;
+            }
+
+            header {
+                padding: 30px 15px;
+                margin-bottom: 25px;
+                width: 100%;
+            }
+
+            header h1 {
+                font-size: 1.6rem;
+            }
+
+            header p {
+                font-size: 0.95rem;
+            }
+
+            .section {
+                padding: 15px;
+                margin-bottom: 20px;
+                border-width: 2px;
+            }
+
+            .section h2 {
+                font-size: 1.4rem;
+                margin-bottom: 15px;
+                padding-bottom: 8px;
+            }
+
+            .section h3 {
+                font-size: 1.2rem;
+                margin-top: 20px;
+                margin-bottom: 12px;
+            }
+
+            .section h4 {
+                font-size: 1.05rem;
+            }
+
+            .section ul, .section ol {
+                margin-left: 20px;
+            }
+
+            .code-block {
+                padding: 12px;
+                font-size: 0.75rem;
+            }
+
+            .toc {
+                padding: 15px;
+                margin-bottom: 20px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            footer {
+                padding: 20px 10px;
+                margin-top: 25px;
+            }
         }
 
         @media print {
@@ -405,7 +537,7 @@
             </ol>
 
             <h3>2.3 Comparação: Antes vs Depois</h3>
-            <div class="table-container" style="margin: 20px 0; overflow-x: auto;">
+            <div class="table-container">
                 <table style="width: 100%; border-collapse: collapse;">
                     <thead>
                         <tr style="background: #e63946; color: white;">
@@ -656,47 +788,49 @@ Response → View (Blade) → Navegador do Usuário
             </ul>
 
             <h3>3.6 Componentes Blade Criados</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Componente</th>
-                        <th>Descrição</th>
-                        <th>Localização</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>cloth-card</td>
-                        <td>Card de exibição de roupa na listagem</td>
-                        <td>resources/views/components/</td>
-                    </tr>
-                    <tr>
-                        <td>alert</td>
-                        <td>Mensagens de feedback (sucesso, erro, info)</td>
-                        <td>resources/views/components/</td>
-                    </tr>
-                    <tr>
-                        <td>form-input</td>
-                        <td>Input de texto reutilizável</td>
-                        <td>resources/views/components/</td>
-                    </tr>
-                    <tr>
-                        <td>form-select</td>
-                        <td>Select dropdown reutilizável</td>
-                        <td>resources/views/components/</td>
-                    </tr>
-                    <tr>
-                        <td>form-image</td>
-                        <td>Input de upload de imagem com preview</td>
-                        <td>resources/views/components/</td>
-                    </tr>
-                    <tr>
-                        <td>status-badge</td>
-                        <td>Badge visual para status da roupa</td>
-                        <td>resources/views/components/</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente</th>
+                            <th>Descrição</th>
+                            <th>Localização</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>cloth-card</td>
+                            <td>Card de exibição de roupa na listagem</td>
+                            <td>resources/views/components/</td>
+                        </tr>
+                        <tr>
+                            <td>alert</td>
+                            <td>Mensagens de feedback (sucesso, erro, info)</td>
+                            <td>resources/views/components/</td>
+                        </tr>
+                        <tr>
+                            <td>form-input</td>
+                            <td>Input de text reutilizável</td>
+                            <td>resources/views/components/</td>
+                        </tr>
+                        <tr>
+                            <td>form-select</td>
+                            <td>Select dropdown reutilizável</td>
+                            <td>resources/views/components/</td>
+                        </tr>
+                        <tr>
+                            <td>form-image</td>
+                            <td>Input de upload de imagem com preview</td>
+                            <td>resources/views/components/</td>
+                        </tr>
+                        <tr>
+                            <td>status-badge</td>
+                            <td>Badge visual para status da roupa</td>
+                            <td>resources/views/components/</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <!-- 4. Desafios e Soluções -->
@@ -941,42 +1075,44 @@ SELECT * FROM clothes ORDER BY created_at DESC LIMIT 12 OFFSET 0;
             </ul>
 
             <h3>5.10 Ferramentas de Desenvolvimento</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Ferramenta</th>
-                        <th>Função</th>
-                        <th>Benefício</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>XAMPP</td>
-                        <td>Servidor Apache + MySQL + PHP</td>
-                        <td>Ambiente de desenvolvimento local completo</td>
-                    </tr>
-                    <tr>
-                        <td>Composer</td>
-                        <td>Gerenciador de dependências PHP</td>
-                        <td>Instalação e atualização de pacotes Laravel</td>
-                    </tr>
-                    <tr>
-                        <td>Git</td>
-                        <td>Controle de versão</td>
-                        <td>Rastreamento de mudanças e colaboração</td>
-                    </tr>
-                    <tr>
-                        <td>VS Code</td>
-                        <td>Editor de código</td>
-                        <td>IntelliSense, debugging e extensões Laravel</td>
-                    </tr>
-                    <tr>
-                        <td>Artisan CLI</td>
-                        <td>Interface de linha de comando</td>
-                        <td>Geração rápida de código boilerplate</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ferramenta</th>
+                            <th>Função</th>
+                            <th>Benefício</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>XAMPP</td>
+                            <td>Servidor Apache + MySQL + PHP</td>
+                            <td>Ambiente de desenvolvimento local completo</td>
+                        </tr>
+                        <tr>
+                            <td>Composer</td>
+                            <td>Gerenciador de dependências PHP</td>
+                            <td>Instalação e atualização de pacotes Laravel</td>
+                        </tr>
+                        <tr>
+                            <td>Git</td>
+                            <td>Controle de versão</td>
+                            <td>Rastreamento de mudanças e colaboração</td>
+                        </tr>
+                        <tr>
+                            <td>VS Code</td>
+                            <td>Editor de código</td>
+                            <td>IntelliSense, debugging e extensões Laravel</td>
+                        </tr>
+                        <tr>
+                            <td>Artisan CLI</td>
+                            <td>Interface de linha de comando</td>
+                            <td>Geração rápida de código boilerplate</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <!-- 6. Funcionalidades Implementadas -->
@@ -984,60 +1120,62 @@ SELECT * FROM clothes ORDER BY created_at DESC LIMIT 12 OFFSET 0;
             <h2>7. Funcionalidades Implementadas</h2>
 
             <h3>6.1 Sistema CRUD Completo</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Operação</th>
-                        <th>Rota</th>
-                        <th>Método HTTP</th>
-                        <th>Controller@Method</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Listar todas</td>
-                        <td>/clothes</td>
-                        <td>GET</td>
-                        <td>ClothController@index</td>
-                    </tr>
-                    <tr>
-                        <td>Exibir formulário de criação</td>
-                        <td>/clothes/create</td>
-                        <td>GET</td>
-                        <td>ClothController@create</td>
-                    </tr>
-                    <tr>
-                        <td>Salvar nova roupa</td>
-                        <td>/clothes</td>
-                        <td>POST</td>
-                        <td>ClothController@store</td>
-                    </tr>
-                    <tr>
-                        <td>Visualizar detalhes</td>
-                        <td>/clothes/{id}</td>
-                        <td>GET</td>
-                        <td>ClothController@show</td>
-                    </tr>
-                    <tr>
-                        <td>Exibir formulário de edição</td>
-                        <td>/clothes/{id}/edit</td>
-                        <td>GET</td>
-                        <td>ClothController@edit</td>
-                    </tr>
-                    <tr>
-                        <td>Atualizar roupa</td>
-                        <td>/clothes/{id}</td>
-                        <td>PUT/PATCH</td>
-                        <td>ClothController@update</td>
-                    </tr>
-                    <tr>
-                        <td>Excluir roupa</td>
-                        <td>/clothes/{id}</td>
-                        <td>DELETE</td>
-                        <td>ClothController@destroy</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operação</th>
+                            <th>Rota</th>
+                            <th>Método HTTP</th>
+                            <th>Controller@Method</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Listar todas</td>
+                            <td>/clothes</td>
+                            <td>GET</td>
+                            <td>ClothController@index</td>
+                        </tr>
+                        <tr>
+                            <td>Exibir formulário de criação</td>
+                            <td>/clothes/create</td>
+                            <td>GET</td>
+                            <td>ClothController@create</td>
+                        </tr>
+                        <tr>
+                            <td>Salvar nova roupa</td>
+                            <td>/clothes</td>
+                            <td>POST</td>
+                            <td>ClothController@store</td>
+                        </tr>
+                        <tr>
+                            <td>Visualizar detalhes</td>
+                            <td>/clothes/{id}</td>
+                            <td>GET</td>
+                            <td>ClothController@show</td>
+                        </tr>
+                        <tr>
+                            <td>Exibir formulário de edição</td>
+                            <td>/clothes/{id}/edit</td>
+                            <td>GET</td>
+                            <td>ClothController@edit</td>
+                        </tr>
+                        <tr>
+                            <td>Atualizar roupa</td>
+                            <td>/clothes/{id}</td>
+                            <td>PUT/PATCH</td>
+                            <td>ClothController@update</td>
+                        </tr>
+                        <tr>
+                            <td>Excluir roupa</td>
+                            <td>/clothes/{id}</td>
+                            <td>DELETE</td>
+                            <td>ClothController@destroy</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
 
             <h3>6.2 Upload e Gerenciamento de Imagens</h3>
             <ul>
