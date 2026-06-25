@@ -5,12 +5,12 @@ namespace App\Services;
 use App\Models\Cloth;
 use App\Repositories\ClothRepository;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 class ClothService
 {
     public function __construct(
-        private ClothRepository $repository,
-        private ImageService $imageService
+        private ClothRepository $repository
     ) {}
 
     /**
@@ -35,7 +35,7 @@ class ClothService
     public function create(array $data): Cloth
     {
         if (isset($data['image']) && $data['image'] instanceof UploadedFile) {
-            $data['image'] = $this->imageService->upload($data['image']);
+            $data['image'] = $this->uploadImage($data['image']);
         }
 
         return $this->repository->create($data);
@@ -47,7 +47,12 @@ class ClothService
     public function update(Cloth $cloth, array $data): Cloth
     {
         if (isset($data['image']) && $data['image'] instanceof UploadedFile) {
-            $data['image'] = $this->imageService->update($cloth->image, $data['image']);
+            // Remove imagem antiga se existir
+            if ($cloth->image) {
+                $this->deleteImage($cloth->image);
+            }
+            
+            $data['image'] = $this->uploadImage($data['image']);
         }
 
         return $this->repository->update($cloth, $data);
@@ -59,9 +64,25 @@ class ClothService
     public function delete(Cloth $cloth): bool
     {
         if ($cloth->image) {
-            $this->imageService->delete($cloth->image);
+            $this->deleteImage($cloth->image);
         }
 
         return $this->repository->delete($cloth);
+    }
+
+    /**
+     * Upload de imagem
+     */
+    private function uploadImage(UploadedFile $file): string
+    {
+        return $file->store('clothes', 'public');
+    }
+
+    /**
+     * Remove imagem do storage
+     */
+    private function deleteImage(string $path): bool
+    {
+        return Storage::disk('public')->delete($path);
     }
 }
